@@ -40,12 +40,17 @@
 }
 .settings-content {
 	padding: var(--space-5);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
 }
 
-.autosave-wrapper {
+.autosave-wrapper,
+.version-wrapper {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	font: var(--font-ui);
 }
 .switch {
 	position: relative;
@@ -75,4 +80,21 @@
 .on {
 	left: 24px;
 	background-color: var(--info);
+}
+
+.version-check-button {
+	padding: var(--space-3) var(--space-2);
+	min-width: 100px;
+	text-align: center;
+	background-color: var(--bg-2);
+	outline: none;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--space-2);
+	font-size: var(--font-size-sm);
+	cursor: pointer;
+	transition: 0.2s ease transform;
+
+	&:active {
+		transform: scale(0.95);
+	}
 }

@@ -5,6 +5,8 @@ import {
 } from "@fluentui/react-icons";
 import { flushSync } from "react-dom";
 import "../styles/settings.css";
+import { relaunch } from "@tauri-apps/plugin-process";
+import { check } from "@tauri-apps/plugin-updater";
 import { useState } from "react";
 
 function Settings({
@@ -22,6 +24,8 @@ function Settings({
 	isAutoSaveOn: boolean;
 	setIsAutoSaveOn: (next: boolean) => void;
 }) {
+	const [updateStatus, setUpdateStatus] = useState("Kontrol Et");
+
 	function changeTheme() {
 		const next = theme === "dark" ? "light" : "dark";
 		if (!document.startViewTransition) {
@@ -33,6 +37,27 @@ function Settings({
 		});
 	}
 
+	async function checkUpdate() {
+		try {
+			// check
+			setUpdateStatus("Kontrol Ediliyor");
+			const update = await check();
+
+			// if its up to date
+			if (update === null) {
+				setUpdateStatus("Güncel");
+				return;
+			}
+
+			// if has update
+			setUpdateStatus("İndiriliyor");
+			await update.downloadAndInstall();
+			await relaunch();
+		} catch (error) {
+			console.error(error);
+			setUpdateStatus("Kontrol Edilemedi");
+		}
+	}
 	return (
 		<div className={`settings-wrapper  ${toggleClassName} `}>
 			<div className="settings-nav">
@@ -49,6 +74,20 @@ function Settings({
 				</div>
 			</div>
 			<div className="settings-content">
+				<div className="version-wrapper">
+					<span> Versiyon </span>
+					<button
+						type="button"
+						className="version-check-button"
+						onClick={checkUpdate}
+						disabled={
+							updateStatus === "Kontrol Ediliyor" ||
+							updateStatus === "İndiriliyor"
+						}
+					>
+						{updateStatus}
+					</button>
+				</div>
 				<div className="autosave-wrapper">
 					<span>Auto Save</span>
 					<button
