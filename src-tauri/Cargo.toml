@@ -1,8 +1,8 @@
 [package]
-name = "bidesign"
-version = "0.2.0"
-description = "A Tauri App"
-authors = ["you"]
+name = "Faturist"
+version = "0.3.0"
+description = "A Desktop app for xslt/xml editing"
+authors = ["Albis0"]
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -31,6 +31,6 @@ tauri-plugin-store = "2"
 [profile.release]
 codegen-units = 1
 lto = true
-opt-level = 3
+opt-level = 2
 panic = "abort"
 strip = true

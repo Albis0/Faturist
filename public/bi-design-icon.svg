@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="2 0 84 84" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-  <title id="baslik">bi.Design — Kalem İzi</title>
-  <desc id="aciklama">Lacivert bir fatura ve sağ kenarını tamamlayan fuşya kalem.</desc>
-  <g id="simge">
-    <path fill="#293F88" fill-rule="evenodd" d="M15 9H43L58 24V32L49 41V27H39Q36 27 36 24V17H16V67H47Q49 67 49 65V61L58 52V67Q58 75 50 75H15Q7 75 7 67V17Q7 9 15 9ZM21 32H40V37H21ZM21 43H34V48H21Z"/>
-    <path fill="#C53583" fill-rule="evenodd" d="M68.9 24.6Q71.7 21.8 74.5 24.6L79.1 29.2Q81.9 32 79.1 34.8L75.4 38.5L65.2 28.3ZM62.5 31L72.7 41.2L50 63.9L37.1 66.6L39.8 53.7ZM42.8 60.8L46.8 60L44 57.1Z"/>
-  </g>
-</svg>
