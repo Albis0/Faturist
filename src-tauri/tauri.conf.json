@@ -38,7 +38,7 @@
 	},
 	"plugins": {
 		"updater": {
-			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBBNTBERTQ2ODg4OEJGNUEKUldSYXY0aUlSdDVRQ3I2MG5VVHRzMlhsbm5LcUNVcTJQMUJMWVFscUpNK2FLbTIvVzRkSjEycnEK",
+			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBDNkVGNTlDNEYxMTFBOUEKUldTYUdoRlBuUFZ1REU4cDhYUlZ2SFpxS2lxQk9WNFlwQzUyOGc0blRoR21EcmcyeVJoVDI4MHQK",
 			"endpoints": [
 				"https://github.com/Albis0/Faturist/releases/latest/download/latest.json"
 			],
