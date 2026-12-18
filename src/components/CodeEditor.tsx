@@ -19,6 +19,13 @@ function CodeEditor({
 				options={{ scrollBeyondLastLine: false }}
 				value={text}
 				onChange={(next) => setText(next ?? "")}
+                onMount={(editor)=>{editor.addAction({
+                    id:"faturist.find",
+                    label:"Bul",
+                    contextMenuGroupId:"9_cutcopypaste",
+                    contextMenuOrder:5,
+                    run: ()=>editor.getAction("actions.find")?.run()
+                })} }
 			/>
 		</div>
 	);
