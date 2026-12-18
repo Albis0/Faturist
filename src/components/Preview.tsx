@@ -1,8 +1,17 @@
 import "../styles/preview.css";
 
-function Preview({ html }: { html: string }) {
+function Preview({ html, docError }: { html: string; docError: string }) {
 	return (
-		<iframe title="html" srcDoc={html} className="preview-iframe"></iframe>
+		<div className="preview-wrapper">
+			<iframe title="html" srcDoc={html} className="preview-iframe"></iframe>
+			{docError !== "" && (
+				<div className="preview-error-wrapper">
+					<div className="preview-error">
+						Derleme hatası sebebiyle Önizleme görüntülenemiyor
+					</div>
+				</div>
+			)}
+		</div>
 	);
 }
 

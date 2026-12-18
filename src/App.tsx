@@ -247,7 +247,7 @@ function App() {
 							docError={docError}
 						/>
 						{activeTab === "preview" ? (
-							<Preview html={html} />
+							<Preview html={html} docError={docError} />
 						) : (
 							<CodeEditor text={xmlText} setText={setXmlText} theme={theme} />
 						)}
