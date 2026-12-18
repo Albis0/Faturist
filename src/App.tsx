@@ -118,6 +118,16 @@ function App() {
 		return () => window.removeEventListener("keydown", handleKeyDown);
 		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
 	}, [onSave]);
+	useEffect(() => {
+		function handleEscKeyDown(event: KeyboardEvent) {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				setIsSettingsActive(false);
+			}
+		}
+		window.addEventListener("keydown", handleEscKeyDown);
+		return () => window.removeEventListener("keydown", handleEscKeyDown);
+	}, []);
 
 	useEffect(() => {
 		const unlistenPromise = getCurrentWindow().onCloseRequested(
@@ -255,16 +265,22 @@ function App() {
 				</Panel>
 			</Group>
 
-			{
-				<Settings
-					toggleSettings={toggleSettings}
-					toggleClassName={toggleClassName}
-					theme={theme}
-					setTheme={setTheme}
-					isAutoSaveOn={isAutoSaveOn}
-					setIsAutoSaveOn={setIsAutoSaveOn}
-				/>
-			}
+			{isSettingsActive && (
+				// biome-ignore lint/a11y/noStaticElementInteractions: backdrop sadece fareyle kapatma icin, klavyede Esc var
+				// biome-ignore lint/a11y/useKeyWithClickEvents: klavye ile kapatma global Esc dinleyicisinde
+				<div
+					className="settings-backdrop"
+					onClick={() => setIsSettingsActive(false)}
+				></div>
+			)}
+			<Settings
+				toggleSettings={toggleSettings}
+				toggleClassName={toggleClassName}
+				theme={theme}
+				setTheme={setTheme}
+				isAutoSaveOn={isAutoSaveOn}
+				setIsAutoSaveOn={setIsAutoSaveOn}
+			/>
 		</div>
 	);
 }
