@@ -4,6 +4,7 @@ import CodeEditor from "./components/CodeEditor.tsx";
 import Preview from "./components/Preview.tsx";
 import PreviewNavbar from "./components/PreviewNavbar.tsx";
 import Settings from "./components/Settings.tsx";
+import SlidePanel from "./components/SlidePanel.tsx";
 import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
@@ -42,13 +43,11 @@ function App() {
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
 	const [isSettingsActive, setIsSettingsActive] = useState(false);
-	const toggleClassName = isSettingsActive ? "" : "settings-active";
+	const toggleSidePanelSlide = isSettingsActive ? "" : "settings-active";
 	function toggleSettings(): void {
 		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
 	}
-    function toggleConverter(){
-
-    }
+	function toggleConverter() {}
 	useEffect(() => {
 		document.documentElement.dataset.theme = theme;
 	}, [theme]);
@@ -244,7 +243,7 @@ function App() {
 				toggleSettings={toggleSettings}
 				onRefresh={onRefresh}
 				onDevTools={onDevTools}
-                toggleConverter={toggleConverter}
+				toggleConverter={toggleConverter}
 			/>
 
 			<Group className="editor-wrapper">
@@ -276,13 +275,14 @@ function App() {
 					onClick={() => setIsSettingsActive(false)}
 				></div>
 			)}
-			<Settings
-				toggleClassName={toggleClassName}
-				theme={theme}
-				setTheme={setTheme}
-				isAutoSaveOn={isAutoSaveOn}
-				setIsAutoSaveOn={setIsAutoSaveOn}
-			/>
+			<SlidePanel toggleSidePanelSlide={toggleSidePanelSlide}>
+				<Settings
+					theme={theme}
+					setTheme={setTheme}
+					isAutoSaveOn={isAutoSaveOn}
+					setIsAutoSaveOn={setIsAutoSaveOn}
+				/>
+			</SlidePanel>
 		</div>
 	);
 }

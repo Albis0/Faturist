@@ -9,13 +9,11 @@ import { check } from "@tauri-apps/plugin-updater";
 import { useState } from "react";
 
 function Settings({
-	toggleClassName,
 	theme,
 	setTheme,
 	isAutoSaveOn,
 	setIsAutoSaveOn,
 }: {
-	toggleClassName: string;
 	theme: string;
 	setTheme: (next: string) => void;
 	isAutoSaveOn: boolean;
@@ -56,13 +54,13 @@ function Settings({
 		}
 	}
 	return (
-		<div className={`settings-wrapper  ${toggleClassName} `}>
+		<div className={"settings-wrapper"}>
 			<div className="settings-nav">
 				<a
 					href="https://github.com/Albis0/Faturist"
 					target="_blank"
 					rel="noopener"
-                    className="gh-text"
+					className="gh-text"
 				>
 					Github Page
 				</a>

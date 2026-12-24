@@ -2,11 +2,11 @@ import {
 	ArrowClockwise24Filled,
 	CodeBlock24Filled,
 	FolderOpen24Filled,
+	ImageArrowForward24Filled,
 	Save24Filled,
 	SaveEdit24Filled,
 	Settings24Filled,
 	WindowDevTools24Filled,
-	ImageArrowForward24Filled,
 } from "@fluentui/react-icons";
 import "../styles/toolbar.css";
 

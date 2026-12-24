@@ -9,19 +9,10 @@
 	height: calc(100vh - 30px);
 	border-radius: 10px;
 	z-index: 1000;
-	transition: 0.5s ease-in-out transform;
 }
 
 .settings-active {
 	transform: translateX(500px);
-}
-.settings-chevron {
-	cursor: pointer;
-	transition: 0.5s ease;
-
-	&:active {
-		transform: scale(0.95);
-	}
 }
 
 .settings-nav {
@@ -100,9 +91,9 @@
 }
 
 /* gh WIP will be changed */
-.gh-text{
-    color: var(--text);
-    text-decoration: none;
-    font-weight: var(--font-weight-strong);
-    font-size: var(--font-size);
+.gh-text {
+	color: var(--text);
+	text-decoration: none;
+	font-weight: var(--font-weight-strong);
+	font-size: var(--font-size);
 }
