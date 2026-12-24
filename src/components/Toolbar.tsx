@@ -6,6 +6,7 @@ import {
 	SaveEdit24Filled,
 	Settings24Filled,
 	WindowDevTools24Filled,
+	ImageArrowForward24Filled,
 } from "@fluentui/react-icons";
 import "../styles/toolbar.css";
 
@@ -17,6 +18,7 @@ function Toolbar({
 	toggleSettings,
 	onRefresh,
 	onDevTools,
+	toggleConverter,
 }: {
 	onOpen: () => Promise<void>;
 	onSave: () => Promise<void>;
@@ -25,6 +27,7 @@ function Toolbar({
 	toggleSettings: () => void;
 	onRefresh: () => void;
 	onDevTools: () => void;
+	toggleConverter: () => void;
 }) {
 	return (
 		<div className="toolbar-wrapper">
@@ -71,6 +74,13 @@ function Toolbar({
 				</button>
 			</div>
 			<div className="toolbar-right">
+				<button
+					type="button"
+					className="toolbar-button"
+					onClick={toggleConverter}
+				>
+					<ImageArrowForward24Filled className="converter-icon toolbar-icon" />
+				</button>
 				<button
 					type="button"
 					className="toolbar-button"

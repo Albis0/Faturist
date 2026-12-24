@@ -46,7 +46,9 @@ function App() {
 	function toggleSettings(): void {
 		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
 	}
+    function toggleConverter(){
 
+    }
 	useEffect(() => {
 		document.documentElement.dataset.theme = theme;
 	}, [theme]);
@@ -242,6 +244,7 @@ function App() {
 				toggleSettings={toggleSettings}
 				onRefresh={onRefresh}
 				onDevTools={onDevTools}
+                toggleConverter={toggleConverter}
 			/>
 
 			<Group className="editor-wrapper">
