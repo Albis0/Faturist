@@ -29,7 +29,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 0px 10px;
+	padding: 0px 16px;
 }
 .theme-wrapper {
 	cursor: pointer;
@@ -97,4 +97,12 @@
 	&:active {
 		transform: scale(0.95);
 	}
+}
+
+/* gh WIP will be changed */
+.gh-text{
+    color: var(--text);
+    text-decoration: none;
+    font-weight: var(--font-weight-strong);
+    font-size: var(--font-size);
 }

@@ -1,5 +1,4 @@
 import {
-	ChevronRight24Filled,
 	WeatherMoon20Filled,
 	WeatherSunny20Filled,
 } from "@fluentui/react-icons";
@@ -10,14 +9,12 @@ import { check } from "@tauri-apps/plugin-updater";
 import { useState } from "react";
 
 function Settings({
-	toggleSettings,
 	toggleClassName,
 	theme,
 	setTheme,
 	isAutoSaveOn,
 	setIsAutoSaveOn,
 }: {
-	toggleSettings: () => void;
 	toggleClassName: string;
 	theme: string;
 	setTheme: (next: string) => void;
@@ -61,10 +58,14 @@ function Settings({
 	return (
 		<div className={`settings-wrapper  ${toggleClassName} `}>
 			<div className="settings-nav">
-				<ChevronRight24Filled
-					className="settings-chevron"
-					onClick={toggleSettings}
-				/>
+				<a
+					href="https://github.com/Albis0/Faturist"
+					target="_blank"
+					rel="noopener"
+                    className="gh-text"
+				>
+					Github Page
+				</a>
 				<div className="theme-wrapper">
 					{theme === "dark" ? (
 						<WeatherMoon20Filled onClick={changeTheme} />

@@ -277,7 +277,6 @@ function App() {
 				></div>
 			)}
 			<Settings
-				toggleSettings={toggleSettings}
 				toggleClassName={toggleClassName}
 				theme={theme}
 				setTheme={setTheme}
