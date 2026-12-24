@@ -43,7 +43,7 @@ function App() {
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
 	const [isSettingsActive, setIsSettingsActive] = useState(false);
-	const toggleSidePanelSlide = isSettingsActive ? "" : "settings-active";
+	const toggleSidePanelSlide = isSettingsActive ? "" : "slide-panel-closed";
 	function toggleSettings(): void {
 		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
 	}

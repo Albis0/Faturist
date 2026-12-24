@@ -1,19 +1,4 @@
-.settings-wrapper {
-	background-color: var(--bg-2);
-	padding: 10px;
-	position: absolute;
-	transform: translateX(0px);
-	right: 10px;
-	top: 20px;
-	width: 400px;
-	height: calc(100vh - 30px);
-	border-radius: 10px;
-	z-index: 1000;
-}
 
-.settings-active {
-	transform: translateX(500px);
-}
 
 .settings-nav {
 	min-height: 40px;
