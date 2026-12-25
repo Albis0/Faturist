@@ -12,6 +12,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { Group, Panel, Separator } from "react-resizable-panels";
+import BaseSixtyFourConverter from "./components/BaseSixtyFourConverter.tsx";
 
 function App() {
 	const [theme, setTheme] = useState(localStorage.getItem("theme") ?? "dark");
@@ -42,12 +43,17 @@ function App() {
 	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
-	const [isSettingsActive, setIsSettingsActive] = useState(false);
-	const toggleSidePanelSlide = isSettingsActive ? "" : "slide-panel-closed";
+	const [isSlidePanelActive, setIsSlidePanelActive] = useState(false);
+	const [slidePanelContent, setSlidePanelContent] = useState("settings");
+	const toggleSidePanelSlide = isSlidePanelActive ? "" : "slide-panel-closed";
 	function toggleSettings(): void {
-		setIsSettingsActive((isSettingsActive) => !isSettingsActive);
+		setSlidePanelContent("settings");
+		setIsSlidePanelActive((isSettingsActive) => !isSettingsActive);
 	}
-	function toggleConverter() {}
+	function toggleConverter(): void {
+		setSlidePanelContent("converter");
+		setIsSlidePanelActive((isSettingsActive) => !isSettingsActive);
+	}
 	useEffect(() => {
 		document.documentElement.dataset.theme = theme;
 	}, [theme]);
@@ -123,7 +129,7 @@ function App() {
 		function handleEscKeyDown(event: KeyboardEvent) {
 			if (event.key === "Escape") {
 				event.preventDefault();
-				setIsSettingsActive(false);
+				setIsSlidePanelActive(false);
 			}
 		}
 		window.addEventListener("keydown", handleEscKeyDown);
@@ -163,6 +169,7 @@ function App() {
 		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
 	}, [isDirty, isXmlDirty, xsltPath, onSave, onSaveAs]);
 
+	// toolbar left side icons
 	async function onOpen() {
 		const filePath = await open({
 			multiple: false,
@@ -267,21 +274,25 @@ function App() {
 				</Panel>
 			</Group>
 
-			{isSettingsActive && (
+			{isSlidePanelActive && (
 				// biome-ignore lint/a11y/noStaticElementInteractions: backdrop sadece fareyle kapatma icin, klavyede Esc var
 				// biome-ignore lint/a11y/useKeyWithClickEvents: klavye ile kapatma global Esc dinleyicisinde
 				<div
 					className="settings-backdrop"
-					onClick={() => setIsSettingsActive(false)}
+					onClick={() => setIsSlidePanelActive(false)}
 				></div>
 			)}
 			<SlidePanel toggleSidePanelSlide={toggleSidePanelSlide}>
-				<Settings
-					theme={theme}
-					setTheme={setTheme}
-					isAutoSaveOn={isAutoSaveOn}
-					setIsAutoSaveOn={setIsAutoSaveOn}
-				/>
+				{slidePanelContent === "settings" ? (
+					<Settings
+						theme={theme}
+						setTheme={setTheme}
+						isAutoSaveOn={isAutoSaveOn}
+						setIsAutoSaveOn={setIsAutoSaveOn}
+					/>
+				) : (
+					<BaseSixtyFourConverter />
+				)}
 			</SlidePanel>
 		</div>
 	);
