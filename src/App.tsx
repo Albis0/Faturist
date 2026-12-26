@@ -144,7 +144,7 @@ function App() {
 				event.preventDefault();
 
 				const answer = await message("Kaydedilmemiş değişiklikler var", {
-					title: "bi.design",
+					title: "Faturist",
 					kind: "warning",
 					buttons: { yes: "Kaydet", no: "Kaydetme", cancel: "Vazgeç" },
 				});

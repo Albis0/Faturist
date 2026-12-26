@@ -12,7 +12,6 @@
 	"dependencies": {
 		"@fluentui/react-icons": "^2.0.347",
 		"@monaco-editor/react": "^4.7.0",
-		"@phosphor-icons/react": "^2.1.10",
 		"@prettier/plugin-xml": "^3.4.2",
 		"@tauri-apps/api": "^2.13.0",
 		"@tauri-apps/plugin-dialog": "~2",
