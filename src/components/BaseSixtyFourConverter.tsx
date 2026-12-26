@@ -24,6 +24,14 @@ function BaseSixtyFourConverter() {
 				onClick={() => {
 					document.getElementById("imageSelectInput")?.click();
 				}}
+				onDragOver={(event) => event.preventDefault()}
+				onDrop={(event) => {
+					event.preventDefault();
+					const file = event.dataTransfer.files[0];
+					if (file.type.startsWith("image/")) {
+						readImage(file);
+					}
+				}}
 			>
 				{!convertedImage ? (
 					<span className="BaseSFInfo">
