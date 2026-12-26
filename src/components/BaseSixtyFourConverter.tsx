@@ -1,8 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../styles/BaseSixtyFourConverter.css";
 
 function BaseSixtyFourConverter() {
 	const [convertedImage, setConvertedImage] = useState("");
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: stabil
+	useEffect(() => {
+		function handlPasteKeyDown(event: ClipboardEvent) {
+			const file = event.clipboardData?.files[0];
+			if (file?.type.startsWith("image/")) {
+				readImage(file);
+			}
+		}
+		window.addEventListener("paste", handlPasteKeyDown);
+		return () => window.removeEventListener("paste", handlPasteKeyDown);
+	}, []);
 
 	function readImage(file: File) {
 		const reader = new FileReader();
