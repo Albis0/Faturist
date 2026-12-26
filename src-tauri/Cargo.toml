@@ -1,6 +1,6 @@
 [package]
 name = "Faturist"
-version = "0.3.0"
+version = "0.3.1"
 description = "A Desktop app for xslt/xml editing"
 authors = ["Albis0"]
 edition = "2024"
