@@ -1,14 +1,64 @@
+import { useState } from "react";
+import "../styles/BaseSixtyFourConverter.css";
+
 function BaseSixtyFourConverter() {
+	const [convertedImage, setConvertedImage] = useState("");
+
+	function readImage(file: File) {
+		const reader = new FileReader();
+		reader.onload = () => {
+			setConvertedImage(reader.result as string);
+		};
+		reader.readAsDataURL(file);
+	}
+
+	async function copyClipboard(content: string) {
+		await navigator.clipboard.writeText(content);
+	}
+
 	return (
-		<>
-			<div className="imagePreview">
-				<img src="#" alt="base64 Content Preview" />
-			</div>
-			<button className="baseSFCopy" type="button">
+		<div className="baseSFConverterWrapper">
+			<button
+				type="button"
+				className="baseSFImagePreview"
+				onClick={() => {
+					document.getElementById("imageSelectInput")?.click();
+				}}
+			>
+				{!convertedImage ? (
+					<span className="BaseSFInfo">
+						Tıklayarak , Sürükleyerek ya da panoyu yapıştırarak görsellinizi
+						seçin
+					</span>
+				) : (
+					<img src={convertedImage} alt="base64 Content Preview" />
+				)}
+			</button>
+			<button
+				type="button"
+				className="baseSFCopy"
+				onClick={() => {
+					copyClipboard(convertedImage);
+				}}
+				disabled={!convertedImage}
+			>
 				Kopyala
 			</button>
-			<div className="textPreview"></div>
-		</>
+			<div className="baseSFTextPreview">{convertedImage}</div>
+			<input
+				type="file"
+				accept="image/*"
+				id="imageSelectInput"
+				onChange={(event) => {
+					const file = event.target.files?.[0];
+
+					if (file) {
+						readImage(file);
+					}
+				}}
+				hidden
+			/>
+		</div>
 	);
 }
 

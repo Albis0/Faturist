@@ -1,3 +1,8 @@
+.settingsWrapper {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
 .settings-nav {
 	min-height: 40px;
 	display: flex;

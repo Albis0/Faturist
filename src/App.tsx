@@ -188,7 +188,6 @@ function App() {
 		setXsltPath(filePath);
 		setSavedText(file);
 	}
-
 	async function onSave() {
 		if (!xsltPath) {
 			await onSaveAs();
@@ -202,7 +201,6 @@ function App() {
 			setSavedXml(xmlText);
 		}
 	}
-
 	async function onSaveAs() {
 		const newPath = await save({
 			filters: [{ name: "fatura", extensions: ["xslt", "xsl"] }],
@@ -214,7 +212,6 @@ function App() {
 		setXsltPath(newPath);
 		setSavedText(xsltText);
 	}
-
 	async function onOpenXml() {
 		const xmlFilePath = await open({
 			multiple: false,
@@ -233,7 +230,6 @@ function App() {
 		setXmlPath(xmlFilePath);
 		setSavedXml(xmlFile);
 	}
-
 	function onRefresh() {
 		window.location.reload();
 	}

@@ -54,7 +54,7 @@ function Settings({
 		}
 	}
 	return (
-		<>
+		<div className="settingsWrapper">
 			<div className="settings-nav">
 				<a
 					href="https://github.com/Albis0/Faturist"
@@ -102,7 +102,7 @@ function Settings({
 					</button>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 }
 export default Settings;
