@@ -12,6 +12,7 @@ import "./App.css";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
+import { check } from "@tauri-apps/plugin-updater";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import BaseSixtyFourConverter from "./components/BaseSixtyFourConverter.tsx";
 
@@ -45,9 +46,11 @@ function App() {
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
 
-	const [toasts, setToasts] = useState<{ id: string; text: string }[]>([]);
-	function showToast(text: string) {
-		setToasts((old) => [...old, { id: crypto.randomUUID(), text }]);
+	const [toasts, setToasts] = useState<
+		{ id: string; text: string; duration?: number }[]
+	>([]);
+	function showToast(text: string, duration?: number) {
+		setToasts((old) => [...old, { id: crypto.randomUUID(), text, duration }]);
 	}
 	function closeToast(id: string) {
 		setToasts((old) => old.filter((toast) => toast.id !== id));
@@ -87,6 +90,25 @@ function App() {
 		theme,
 		isAutoSaveOn,
 	]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: update check runs only once on start
+	useEffect(() => {
+		async function checkUpdate() {
+			try {
+				// check
+				const update = await check();
+
+				// if its up to date
+				if (update === null) {
+					return;
+				}
+
+				showToast("Güncelleme Mevcut Ayarlardan Güncelleyiniz", 10000);
+			} catch (error) {
+				console.error(error);
+			}
+		}
+		checkUpdate();
+	}, []);
 
 	useEffect(() => {
 		async function fetchTemplate() {
@@ -312,6 +334,7 @@ function App() {
 						key={toast.id}
 						text={toast.text}
 						onClose={() => closeToast(toast.id)}
+						duration={toast.duration}
 					/>
 				))}
 			</div>
