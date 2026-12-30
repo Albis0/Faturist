@@ -302,7 +302,7 @@ function App() {
 						setIsAutoSaveOn={setIsAutoSaveOn}
 					/>
 				) : (
-					<BaseSixtyFourConverter />
+					<BaseSixtyFourConverter showToast={showToast} />
 				)}
 			</SlidePanel>
 

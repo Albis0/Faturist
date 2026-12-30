@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import "../styles/BaseSixtyFourConverter.css";
 
-function BaseSixtyFourConverter() {
+function BaseSixtyFourConverter({
+	showToast,
+}: {
+	showToast: (text: string) => void;
+}) {
 	const [convertedImage, setConvertedImage] = useState("");
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: stabil
@@ -59,6 +63,7 @@ function BaseSixtyFourConverter() {
 				className="baseSFCopy"
 				onClick={() => {
 					copyClipboard(convertedImage);
+					showToast("Base64 kopyalandı");
 				}}
 				disabled={!convertedImage}
 			>
