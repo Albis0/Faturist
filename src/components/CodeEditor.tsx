@@ -17,7 +17,16 @@ function CodeEditor({
 				language="xml"
 				theme={theme === "dark" ? "vs-dark" : "vs"}
 				height={"100%"}
-				options={{ scrollBeyondLastLine: false }}
+				options={{
+					scrollBeyondLastLine: false,
+					scrollbar: {
+						horizontal: "visible",
+						horizontalHasArrows: true,
+						horizontalScrollbarSize: 20,
+						horizontalSliderSize: 20,
+						arrowSize: 20,
+					},
+				}}
 				value={text}
 				onChange={(next) => setText(next ?? "")}
 				onMount={(editor, monaco) => {
