@@ -5,6 +5,7 @@ import Preview from "./components/Preview.tsx";
 import PreviewNavbar from "./components/PreviewNavbar.tsx";
 import Settings from "./components/Settings.tsx";
 import SlidePanel from "./components/SlidePanel.tsx";
+import Toast from "./components/Toast.tsx";
 import Toolbar from "./components/Toolbar.tsx";
 import transform from "./transform.ts";
 import "./App.css";
@@ -43,6 +44,15 @@ function App() {
 	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
+
+	const [toasts, setToasts] = useState<{ id: string; text: string }[]>([]);
+	function showToast(text: string) {
+		setToasts((old) => [...old, { id: crypto.randomUUID(), text }]);
+	}
+	function closeToast(id: string) {
+		setToasts((old) => old.filter((toast) => toast.id !== id));
+	}
+
 	const [isSlidePanelActive, setIsSlidePanelActive] = useState(false);
 	const [slidePanelContent, setSlidePanelContent] = useState("settings");
 	const toggleSidePanelSlide = isSlidePanelActive ? "" : "slide-panel-closed";
@@ -118,13 +128,13 @@ function App() {
 		function handleKeyDown(event: KeyboardEvent) {
 			if (event.ctrlKey && event.key === "s") {
 				event.preventDefault();
-				onSave();
+				onManualSave();
 			}
 		}
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
 		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
-	}, [onSave]);
+	}, [onManualSave]);
 	useEffect(() => {
 		function handleEscKeyDown(event: KeyboardEvent) {
 			if (event.key === "Escape") {
@@ -201,6 +211,10 @@ function App() {
 			setSavedXml(xmlText);
 		}
 	}
+	async function onManualSave() {
+		await onSave();
+		if (xsltPath) showToast("Kaydedildi");
+	}
 	async function onSaveAs() {
 		const newPath = await save({
 			filters: [{ name: "fatura", extensions: ["xslt", "xsl"] }],
@@ -211,6 +225,7 @@ function App() {
 		await writeTextFile(newPath, xsltText);
 		setXsltPath(newPath);
 		setSavedText(xsltText);
+		showToast("Farklı Kaydedildi");
 	}
 	async function onOpenXml() {
 		const xmlFilePath = await open({
@@ -240,13 +255,13 @@ function App() {
 		<div className="page-wrapper">
 			<Toolbar
 				onOpen={onOpen}
-				onSave={onSave}
 				onSaveAs={onSaveAs}
 				onOpenXml={onOpenXml}
 				toggleSettings={toggleSettings}
 				onRefresh={onRefresh}
 				onDevTools={onDevTools}
 				toggleConverter={toggleConverter}
+				onManualSave={onManualSave}
 			/>
 
 			<Group className="editor-wrapper">
@@ -290,6 +305,16 @@ function App() {
 					<BaseSixtyFourConverter />
 				)}
 			</SlidePanel>
+
+			<div className="toastList">
+				{toasts.map((toast) => (
+					<Toast
+						key={toast.id}
+						text={toast.text}
+						onClose={() => closeToast(toast.id)}
+					/>
+				))}
+			</div>
 		</div>
 	);
 }

@@ -12,22 +12,22 @@ import "../styles/toolbar.css";
 
 function Toolbar({
 	onOpen,
-	onSave,
 	onSaveAs,
 	onOpenXml,
 	toggleSettings,
 	onRefresh,
 	onDevTools,
 	toggleConverter,
+	onManualSave,
 }: {
 	onOpen: () => Promise<void>;
-	onSave: () => Promise<void>;
 	onSaveAs: () => Promise<void>;
 	onOpenXml: () => Promise<void>;
 	toggleSettings: () => void;
 	onRefresh: () => void;
 	onDevTools: () => void;
 	toggleConverter: () => void;
+	onManualSave: () => void;
 }) {
 	return (
 		<div className="toolbar-wrapper">
@@ -51,7 +51,7 @@ function Toolbar({
 				<button
 					type="button"
 					className="save-file toolbar-button"
-					onClick={onSave}
+					onClick={onManualSave}
 				>
 					<Save24Filled className="toolbar-icon" />
 					<span>Kaydet</span>
