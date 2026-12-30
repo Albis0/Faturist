@@ -30,6 +30,7 @@ function BaseSixtyFourConverter({
 
 	async function copyClipboard(content: string) {
 		await navigator.clipboard.writeText(content);
+		showToast("Base64 kopyalandı");
 	}
 
 	return (
@@ -44,7 +45,7 @@ function BaseSixtyFourConverter({
 				onDrop={(event) => {
 					event.preventDefault();
 					const file = event.dataTransfer.files[0];
-					if (file.type.startsWith("image/")) {
+					if (file?.type.startsWith("image/")) {
 						readImage(file);
 					}
 				}}
@@ -63,7 +64,6 @@ function BaseSixtyFourConverter({
 				className="baseSFCopy"
 				onClick={() => {
 					copyClipboard(convertedImage);
-					showToast("Base64 kopyalandı");
 				}}
 				disabled={!convertedImage}
 			>
