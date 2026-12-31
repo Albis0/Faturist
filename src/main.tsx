@@ -1,5 +1,5 @@
 import "xslt-polyfill";
-import "./monaco-setup.ts";
+import "./utility/monaco-setup.ts";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";

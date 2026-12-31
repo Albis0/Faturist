@@ -7,7 +7,7 @@ import Settings from "./components/Settings.tsx";
 import SlidePanel from "./components/SlidePanel.tsx";
 import Toast from "./components/Toast.tsx";
 import Toolbar from "./components/Toolbar.tsx";
-import transform from "./transform.ts";
+import transform from "./utility/transform.ts";
 import "./App.css";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -16,7 +16,11 @@ import { check } from "@tauri-apps/plugin-updater";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import BaseSixtyFourConverter from "./components/BaseSixtyFourConverter.tsx";
 
+import useToast from "./hooks/useToast.ts";
+
 function App() {
+	const { toasts, showToast, closeToast } = useToast();
+
 	const [theme, setTheme] = useState(localStorage.getItem("theme") ?? "dark");
 
 	const [html, setHtml] = useState("");
@@ -45,16 +49,6 @@ function App() {
 	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
 		localStorage.getItem("isAutoSaveOn") === "true",
 	);
-
-	const [toasts, setToasts] = useState<
-		{ id: string; text: string; duration?: number }[]
-	>([]);
-	function showToast(text: string, duration?: number) {
-		setToasts((old) => [...old, { id: crypto.randomUUID(), text, duration }]);
-	}
-	function closeToast(id: string) {
-		setToasts((old) => old.filter((toast) => toast.id !== id));
-	}
 
 	const [isSlidePanelActive, setIsSlidePanelActive] = useState(false);
 	const [slidePanelContent, setSlidePanelContent] = useState("settings");
