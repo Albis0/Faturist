@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 function useSlidePanel() {
 	const [isSlidePanelActive, setIsSlidePanelActive] = useState(false);
 	const [slidePanelContent, setSlidePanelContent] = useState("settings");
-	const toggleSidePanelSlide = isSlidePanelActive ? "" : "slide-panel-closed";
+	const slidePanelClass = isSlidePanelActive ? "" : "slide-panel-closed";
 	function toggleSettings(): void {
 		setSlidePanelContent("settings");
-		setIsSlidePanelActive((isSettingsActive) => !isSettingsActive);
+		setIsSlidePanelActive((isActive) => !isActive);
 	}
 	function toggleConverter(): void {
 		setSlidePanelContent("converter");
-		setIsSlidePanelActive((isSettingsActive) => !isSettingsActive);
+		setIsSlidePanelActive((isActive) => !isActive);
 	}
 	useEffect(() => {
 		function handleEscKeyDown(event: KeyboardEvent) {
@@ -25,7 +25,7 @@ function useSlidePanel() {
 	return {
 		isSlidePanelActive,
 		slidePanelContent,
-		toggleSidePanelSlide,
+		slidePanelClass,
 		toggleSettings,
 		toggleConverter,
 		setIsSlidePanelActive,

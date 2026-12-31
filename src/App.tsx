@@ -10,11 +10,12 @@ import "./App.css";
 import { invoke } from "@tauri-apps/api/core";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import BaseSixtyFourConverter from "./components/BaseSixtyFourConverter.tsx";
+
+// Hook imports
 import useFiles from "./hooks/useFiles.ts";
 import usePreview from "./hooks/usePreview.ts";
 import useSettings from "./hooks/useSettings.ts";
 import useSlidePanel from "./hooks/useSlidePanel.ts";
-// Hook imports
 import useToast from "./hooks/useToast.ts";
 import useUpdateCheck from "./hooks/useUpdateCheck.ts";
 
@@ -23,7 +24,7 @@ function App() {
 	const {
 		isSlidePanelActive,
 		slidePanelContent,
-		toggleSidePanelSlide,
+		slidePanelClass,
 		toggleSettings,
 		toggleConverter,
 		setIsSlidePanelActive,
@@ -42,7 +43,6 @@ function App() {
 	} = useFiles(showToast, isAutoSaveOn);
 	const { html, docError } = usePreview(xmlText, xsltText);
 
-	// ? checks wheter is there an update if has shows toast
 	useUpdateCheck(showToast);
 
 	// ? active right tab preview or xml editor
@@ -98,7 +98,7 @@ function App() {
 					onClick={() => setIsSlidePanelActive(false)}
 				></div>
 			)}
-			<SlidePanel toggleSidePanelSlide={toggleSidePanelSlide}>
+			<SlidePanel slidePanelClass={slidePanelClass}>
 				{slidePanelContent === "settings" ? (
 					<Settings
 						theme={theme}

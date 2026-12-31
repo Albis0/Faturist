@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import "../styles/SlidePanel.css";
 
 function SlidePanel({
-	toggleSidePanelSlide,
+	slidePanelClass,
 	children,
 }: {
-	toggleSidePanelSlide: string;
+	slidePanelClass: string;
 	children: ReactNode;
 }) {
 	return (
-		<div className={` slide-panel-wrapper  ${toggleSidePanelSlide} `}>
+		<div className={` slide-panel-wrapper  ${slidePanelClass} `}>
 			{children}
 		</div>
 	);

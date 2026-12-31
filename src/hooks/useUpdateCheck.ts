@@ -22,7 +22,6 @@ function useUpdateCheck(showToast: (text: string, duration?: number) => void) {
 		}
 		checkUpdate();
 	}, []);
-	return;
 }
 
 export default useUpdateCheck;
