@@ -12,7 +12,7 @@ function CodeEditor({
 	theme: string;
 }) {
 	return (
-		<div className="code-editor">
+		<div className="codeEditor">
 			<Editor
 				language="xml"
 				theme={theme === "dark" ? "vs-dark" : "vs"}

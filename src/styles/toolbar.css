@@ -14,7 +14,7 @@
 	display: flex;
 	padding: 10px 20px;
 
-	.settings-icon {
+	.settingsIcon {
 		transition: 0.3s ease;
 
 		&:active {

@@ -57,7 +57,7 @@ function App() {
 		return invoke<void>("open_devtools");
 	}
 	return (
-		<div className="page-wrapper">
+		<div className="pageWrapper">
 			<Toolbar
 				onOpen={onOpen}
 				onSaveAs={onSaveAs}
