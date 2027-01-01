@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import "../styles/Toast.css";
-import { CheckIcon } from "mikon-icons/kiri";
+import { CheckIcon, CloseIcon, InfoIcon, WarningIcon } from "mikon-icons/kiri";
 
 function Toast({
 	text,
 	onClose,
 	duration = 2000,
+	type = "success",
 }: {
 	text: string;
 	onClose: () => void;
 	duration?: number;
+	type?: string;
 }) {
 	const [isToastOff, setIsToastOff] = useState(false);
 
@@ -24,7 +26,10 @@ function Toast({
 				isToastOff && onClose();
 			}}
 		>
-			<CheckIcon accent="var(--icon-accent)" />
+			{type === "success" && <CheckIcon accent={`var(--${type})`} />}
+			{type === "error" && <CloseIcon accent={`var(--${type})`} />}
+			{type === "info" && <InfoIcon accent={`var(--${type})`} />}
+			{type === "warning" && <WarningIcon accent={`var(--${type})`} />}
 			{text}
 		</div>
 	);
