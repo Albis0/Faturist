@@ -1,7 +1,4 @@
-import {
-	WeatherMoon20Filled,
-	WeatherSunny20Filled,
-} from "@fluentui/react-icons";
+import { MoonIcon, SunIcon } from "mikon-icons/kiri";
 import { flushSync } from "react-dom";
 import "../styles/settings.css";
 import { relaunch } from "@tauri-apps/plugin-process";
@@ -66,9 +63,9 @@ function Settings({
 				</a>
 				<div className="themeWrapper">
 					{theme === "dark" ? (
-						<WeatherMoon20Filled onClick={changeTheme} />
+						<MoonIcon accent="#ff4a26" onClick={changeTheme} />
 					) : (
-						<WeatherSunny20Filled onClick={changeTheme} />
+						<SunIcon accent="#ff4a26" onClick={changeTheme} />
 					)}
 				</div>
 			</div>

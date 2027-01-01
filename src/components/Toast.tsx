@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "../styles/Toast.css";
-import { CheckmarkCircle16Filled } from "@fluentui/react-icons";
+import { CheckIcon } from "mikon-icons/kiri";
 
 function Toast({
 	text,
@@ -24,7 +24,7 @@ function Toast({
 				isToastOff && onClose();
 			}}
 		>
-			<CheckmarkCircle16Filled />
+			<CheckIcon accent="#ff4a26" />
 			{text}
 		</div>
 	);

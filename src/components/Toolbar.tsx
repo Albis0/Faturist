@@ -1,13 +1,13 @@
 import {
-	ArrowClockwise24Filled,
-	CodeBlock24Filled,
-	FolderOpen24Filled,
-	ImageArrowForward24Filled,
-	Save24Filled,
-	SaveEdit24Filled,
-	Settings24Filled,
-	WindowDevTools24Filled,
-} from "@fluentui/react-icons";
+	CodeIcon,
+	FolderIcon,
+	ImageIcon,
+	InvoiceIcon,
+	RefreshIcon,
+	SaveIcon,
+	SettingsIcon,
+	TerminalIcon,
+} from "mikon-icons/kiri";
 import "../styles/toolbar.css";
 
 function Toolbar({
@@ -37,23 +37,23 @@ function Toolbar({
 					className="openFile toolbarButton"
 					onClick={onOpen}
 				>
-					<FolderOpen24Filled className="toolbarIcon" />
-					<span>Aç</span>
+					<InvoiceIcon accent="#ff4a26" className="toolbarIcon" />
+					<span>Xslt Aç</span>
 				</button>
 				<button
 					type="button"
 					className="saveFile toolbarButton"
 					onClick={onOpenXml}
 				>
-					<CodeBlock24Filled className="toolbarIcon" />
-					<span>XML Aç</span>
+					<CodeIcon accent="#ff4a26" className="toolbarIcon" />
+					<span>Xml Aç</span>
 				</button>
 				<button
 					type="button"
 					className="saveFile toolbarButton"
 					onClick={onManualSave}
 				>
-					<Save24Filled className="toolbarIcon" />
+					<SaveIcon accent="#ff4a26" className="toolbarIcon" />
 					<span>Kaydet</span>
 				</button>
 				<button
@@ -61,15 +61,15 @@ function Toolbar({
 					className="saveFile toolbarButton"
 					onClick={onSaveAs}
 				>
-					<SaveEdit24Filled className="toolbarIcon" />
+					<FolderIcon accent="#ff4a26" className="toolbarIcon" />
 					<span>Farklı Kaydet</span>
 				</button>
 				<button type="button" className="toolbarButton" onClick={onRefresh}>
-					<ArrowClockwise24Filled className="toolbarIcon" />
+					<RefreshIcon accent="#ff4a26" className="toolbarIcon" />
 					<span>Yenile</span>
 				</button>
 				<button type="button" className="toolbarButton" onClick={onDevTools}>
-					<WindowDevTools24Filled className="toolbarIcon" />
+					<TerminalIcon accent="#ff4a26" className="toolbarIcon" />
 					<span>DevTools</span>
 				</button>
 			</div>
@@ -79,14 +79,14 @@ function Toolbar({
 					className="toolbarButton"
 					onClick={toggleConverter}
 				>
-					<ImageArrowForward24Filled className="converterIcon toolbarIcon" />
+					<ImageIcon accent="#ff4a26" className="converterIcon toolbarIcon" />
 				</button>
 				<button
 					type="button"
 					className="toolbarButton"
 					onClick={toggleSettings}
 				>
-					<Settings24Filled className="settingsIcon toolbarIcon" />
+					<SettingsIcon accent="#ff4a26" className="settingsIcon toolbarIcon" />
 				</button>
 			</div>
 		</div>
