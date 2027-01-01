@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/bi-design-icon.svg" width="120" alt="bi.Design logo">
+  <img src="public/faturist-logo.svg" width="120" alt="Faturist logo">
 </p>
 
-<h1 align="center">bi.Design</h1>
+<h1 align="center">Faturist</h1>
 
 <p align="center">Editor de diseño XSLT para plantillas de factura electrónica turca (e-Fatura / e-Arşiv), con vista previa en vivo.</p>
 
@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Monaco Editor-4.7.0-1E1E1E?logo=visualstudiocode&logoColor=white" alt="Monaco Editor">
+  <a href="https://mikon.albis.dev"><img src="https://img.shields.io/badge/icons-mikon-FF4A26" alt="mikon icons"></a>
 </p>
 
 <p align="center">
@@ -31,7 +32,7 @@
 
 ## Instalación
 
-Descarga el último `bi.design_x.y.z_x64-setup.exe` desde la página de **Releases** y ejecútalo.
+Descarga el último `Faturist_x.y.z_x64-setup.exe` desde la página de **Releases** y ejecútalo.
 
 ## Desarrollo
 
