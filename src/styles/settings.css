@@ -3,29 +3,29 @@
 	flex-direction: column;
 	gap: var(--space-4);
 }
-.settings-nav {
+.settingsNav {
 	min-height: 40px;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	padding: 0px 16px;
 }
-.theme-wrapper {
+.themeWrapper {
 	cursor: pointer;
 	background-color: var(--bg-3);
 	padding: var(--space-3);
 	margin-right: var(--space-4);
 	border-radius: 10px;
 }
-.settings-content {
+.settingsContent {
 	padding: var(--space-5);
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-5);
 }
 
-.autosave-wrapper,
-.version-wrapper {
+.autosaveWrapper,
+.versionWrapper {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -46,7 +46,7 @@
 	outline: none;
 }
 
-.switch-knob {
+.switchKnob {
 	position: absolute;
 	padding: var(--space-3);
 	background-color: var(--text);
@@ -61,7 +61,7 @@
 	background-color: var(--info);
 }
 
-.version-check-button {
+.versionCheckButton {
 	padding: var(--space-3) var(--space-2);
 	min-width: 100px;
 	text-align: center;
@@ -79,7 +79,7 @@
 }
 
 /* gh WIP will be changed */
-.gh-text {
+.ghText {
 	color: var(--text);
 	text-decoration: none;
 	font-weight: var(--font-weight-strong);

@@ -11,11 +11,11 @@ function PreviewNavbar({
 }) {
 	return (
 		<div className="tabs">
-			<div className="tabs-left">
+			<div className="tabsLeft">
 				<button
 					type="button"
 					className={
-						activeTab === "preview" ? "panel-button active" : "panel-button"
+						activeTab === "preview" ? "panelButton active" : "panelButton"
 					}
 					onClick={() => {
 						setActiveTab("preview");
@@ -25,15 +25,13 @@ function PreviewNavbar({
 				</button>
 				<button
 					type="button"
-					className={
-						activeTab === "xml" ? "panel-button active" : "panel-button"
-					}
+					className={activeTab === "xml" ? "panelButton active" : "panelButton"}
 					onClick={() => setActiveTab("xml")}
 				>
 					xml
 				</button>
 			</div>
-			<div className="tabs-right">
+			<div className="tabsRight">
 				<span className="errorLine">{docError}</span>
 			</div>
 		</div>

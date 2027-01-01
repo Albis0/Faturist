@@ -30,63 +30,63 @@ function Toolbar({
 	onManualSave: () => void;
 }) {
 	return (
-		<div className="toolbar-wrapper">
-			<div className="toolbar-left">
+		<div className="toolbarWrapper">
+			<div className="toolbarLeft">
 				<button
 					type="button"
-					className="open-file toolbar-button"
+					className="openFile toolbarButton"
 					onClick={onOpen}
 				>
-					<FolderOpen24Filled className="toolbar-icon" />
+					<FolderOpen24Filled className="toolbarIcon" />
 					<span>Aç</span>
 				</button>
 				<button
 					type="button"
-					className="save-file toolbar-button"
+					className="saveFile toolbarButton"
 					onClick={onOpenXml}
 				>
-					<CodeBlock24Filled className="toolbar-icon" />
+					<CodeBlock24Filled className="toolbarIcon" />
 					<span>XML Aç</span>
 				</button>
 				<button
 					type="button"
-					className="save-file toolbar-button"
+					className="saveFile toolbarButton"
 					onClick={onManualSave}
 				>
-					<Save24Filled className="toolbar-icon" />
+					<Save24Filled className="toolbarIcon" />
 					<span>Kaydet</span>
 				</button>
 				<button
 					type="button"
-					className="save-file toolbar-button"
+					className="saveFile toolbarButton"
 					onClick={onSaveAs}
 				>
-					<SaveEdit24Filled className="toolbar-icon" />
+					<SaveEdit24Filled className="toolbarIcon" />
 					<span>Farklı Kaydet</span>
 				</button>
-				<button type="button" className="toolbar-button" onClick={onRefresh}>
-					<ArrowClockwise24Filled className="toolbar-icon" />
+				<button type="button" className="toolbarButton" onClick={onRefresh}>
+					<ArrowClockwise24Filled className="toolbarIcon" />
 					<span>Yenile</span>
 				</button>
-				<button type="button" className="toolbar-button" onClick={onDevTools}>
-					<WindowDevTools24Filled className="toolbar-icon" />
+				<button type="button" className="toolbarButton" onClick={onDevTools}>
+					<WindowDevTools24Filled className="toolbarIcon" />
 					<span>DevTools</span>
 				</button>
 			</div>
-			<div className="toolbar-right">
+			<div className="toolbarRight">
 				<button
 					type="button"
-					className="toolbar-button"
+					className="toolbarButton"
 					onClick={toggleConverter}
 				>
-					<ImageArrowForward24Filled className="converter-icon toolbar-icon" />
+					<ImageArrowForward24Filled className="converterIcon toolbarIcon" />
 				</button>
 				<button
 					type="button"
-					className="toolbar-button"
+					className="toolbarButton"
 					onClick={toggleSettings}
 				>
-					<Settings24Filled className="settings-icon toolbar-icon" />
+					<Settings24Filled className="settingsIcon toolbarIcon" />
 				</button>
 			</div>
 		</div>

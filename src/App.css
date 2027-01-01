@@ -1,4 +1,4 @@
-.page-wrapper {
+.pageWrapper {
 	display: flex;
 	flex-direction: column;
 	height: 100vh;
@@ -6,14 +6,14 @@
 	overflow: hidden;
 }
 
-.editor-wrapper {
+.editorWrapper {
 	display: flex;
 	height: 100%;
 	flex: 1;
 	min-height: 0;
 }
 
-.panel-separator {
+.panelSeparator {
 	width: 20px;
 	background-color: var(--bg-2);
 	border: 3px solid var(--border);
@@ -23,7 +23,7 @@
 	}
 }
 
-.right-panel {
+.rightPanel {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
@@ -34,7 +34,7 @@
 	}
 }
 
-.settings-backdrop {
+.settingsBackdrop {
 	position: fixed;
 	inset: 0;
 	z-index: 999;

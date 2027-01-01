@@ -4,7 +4,7 @@
 	padding-right: 30px;
 	overflow: hidden;
 }
-.tabs-right {
+.tabsRight {
 	display: flex;
 	justify-content: right;
 	align-items: center;
@@ -18,7 +18,7 @@
 	text-overflow: ellipsis;
 }
 
-.panel-button {
+.panelButton {
 	padding: 2px;
 	border-radius: 5px;
 	width: 80px;
@@ -30,6 +30,6 @@
 	border: 1px solid var(--border);
 }
 
-.panel-button.active {
+.panelButton.active {
 	color: var(--text);
 }

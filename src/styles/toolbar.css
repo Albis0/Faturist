@@ -1,4 +1,4 @@
-.toolbar-wrapper {
+.toolbarWrapper {
 	background-color: var(--bg-1);
 	padding: 10px 20px;
 	display: flex;
@@ -6,11 +6,11 @@
 	height: var(--toolbar-h);
 	flex-shrink: 0;
 }
-.toolbar-left {
+.toolbarLeft {
 	display: flex;
 	gap: 20px;
 }
-.toolbar-right {
+.toolbarRight {
 	display: flex;
 	padding: 10px 20px;
 
@@ -25,7 +25,7 @@
 		}
 	}
 }
-.toolbar-button {
+.toolbarButton {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -47,6 +47,6 @@
 	}
 }
 
-.toolbar-icon {
+.toolbarIcon {
 	color: var(--text-2);
 }

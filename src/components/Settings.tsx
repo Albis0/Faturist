@@ -55,16 +55,16 @@ function Settings({
 	}
 	return (
 		<div className="settingsWrapper">
-			<div className="settings-nav">
+			<div className="settingsNav">
 				<a
 					href="https://github.com/Albis0/Faturist"
 					target="_blank"
 					rel="noopener"
-					className="gh-text"
+					className="ghText"
 				>
 					Github Page
 				</a>
-				<div className="theme-wrapper">
+				<div className="themeWrapper">
 					{theme === "dark" ? (
 						<WeatherMoon20Filled onClick={changeTheme} />
 					) : (
@@ -72,12 +72,12 @@ function Settings({
 					)}
 				</div>
 			</div>
-			<div className="settings-content">
-				<div className="version-wrapper">
+			<div className="settingsContent">
+				<div className="versionWrapper">
 					<span> Versiyon </span>
 					<button
 						type="button"
-						className="version-check-button"
+						className="versionCheckButton"
 						onClick={checkUpdate}
 						disabled={
 							updateStatus === "Kontrol Ediliyor" ||
@@ -87,7 +87,7 @@ function Settings({
 						{updateStatus}
 					</button>
 				</div>
-				<div className="autosave-wrapper">
+				<div className="autosaveWrapper">
 					<span>Auto Save</span>
 					<button
 						type="button"
@@ -98,7 +98,7 @@ function Settings({
 							setIsAutoSaveOn(!isAutoSaveOn);
 						}}
 					>
-						<span className={`switch-knob  ${isAutoSaveOn ? "on" : ""}`} />
+						<span className={`switchKnob  ${isAutoSaveOn ? "on" : ""}`} />
 					</button>
 				</div>
 			</div>

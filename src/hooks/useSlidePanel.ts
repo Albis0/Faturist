@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 function useSlidePanel() {
 	const [isSlidePanelActive, setIsSlidePanelActive] = useState(false);
 	const [slidePanelContent, setSlidePanelContent] = useState("settings");
-	const slidePanelClass = isSlidePanelActive ? "" : "slide-panel-closed";
+	const slidePanelClass = isSlidePanelActive ? "" : "slidePanelClosed";
 
 	function toggleSettings(): void {
 		setSlidePanelContent("settings");

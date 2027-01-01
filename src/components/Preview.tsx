@@ -2,11 +2,11 @@ import "../styles/preview.css";
 
 function Preview({ html, docError }: { html: string; docError: string }) {
 	return (
-		<div className="preview-wrapper">
-			<iframe title="html" srcDoc={html} className="preview-iframe"></iframe>
+		<div className="previewWrapper">
+			<iframe title="html" srcDoc={html} className="previewIframe"></iframe>
 			{docError !== "" && (
-				<div className="preview-error-wrapper">
-					<div className="preview-error">
+				<div className="previewErrorWrapper">
+					<div className="previewError">
 						Derleme hatası sebebiyle Önizleme görüntülenemiyor
 					</div>
 				</div>

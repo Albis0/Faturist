@@ -9,9 +9,7 @@ function SlidePanel({
 	children: ReactNode;
 }) {
 	return (
-		<div className={` slide-panel-wrapper  ${slidePanelClass} `}>
-			{children}
-		</div>
+		<div className={` slidePanelWrapper  ${slidePanelClass} `}>{children}</div>
 	);
 }
 

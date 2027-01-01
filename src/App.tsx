@@ -69,13 +69,13 @@ function App() {
 				onManualSave={onManualSave}
 			/>
 
-			<Group className="editor-wrapper">
+			<Group className="editorWrapper">
 				<Panel defaultSize="30" minSize="15">
 					<CodeEditor text={xsltText} setText={setXsltText} theme={theme} />
 				</Panel>
-				<Separator className="panel-separator" />
+				<Separator className="panelSeparator" />
 				<Panel minSize="20">
-					<div className="right-panel">
+					<div className="rightPanel">
 						<PreviewNavbar
 							activeTab={activeTab}
 							setActiveTab={setActiveTab}
@@ -94,7 +94,7 @@ function App() {
 				// biome-ignore lint/a11y/noStaticElementInteractions: backdrop sadece fareyle kapatma icin, klavyede Esc var
 				// biome-ignore lint/a11y/useKeyWithClickEvents: klavye ile kapatma global Esc dinleyicisinde
 				<div
-					className="settings-backdrop"
+					className="settingsBackdrop"
 					onClick={() => setIsSlidePanelActive(false)}
 				></div>
 			)}

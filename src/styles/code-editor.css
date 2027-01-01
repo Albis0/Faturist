@@ -1,13 +1,13 @@
-.code-editor {
+.codeEditor {
 	height: 100%;
 	overflow: hidden;
 }
 
 /* Monaco Horizontal Scrollbar */
-.code-editor .scrollbar.horizontal {
+.codeEditor .scrollbar.horizontal {
 	background: var(--bg-2);
 }
-.code-editor .scrollbar.horizontal .arrow-background {
+.codeEditor .scrollbar.horizontal .arrow-background {
 	background: var(--bg-3);
 	cursor: pointer;
 
@@ -15,7 +15,7 @@
 		background: var(--border-strong);
 	}
 }
-.code-editor .scrollbar.horizontal .scra {
+.codeEditor .scrollbar.horizontal .scra {
 	color: var(--text);
 	transform: scale(1.4);
 }
