@@ -63,9 +63,9 @@ function Settings({
 				</a>
 				<div className="themeWrapper">
 					{theme === "dark" ? (
-						<MoonIcon accent="#ff4a26" onClick={changeTheme} />
+						<MoonIcon accent="var(--icon-accent)" onClick={changeTheme} />
 					) : (
-						<SunIcon accent="#ff4a26" onClick={changeTheme} />
+						<SunIcon accent="var(--icon-accent)" onClick={changeTheme} />
 					)}
 				</div>
 			</div>

@@ -24,7 +24,7 @@ function Toast({
 				isToastOff && onClose();
 			}}
 		>
-			<CheckIcon accent="#ff4a26" />
+			<CheckIcon accent="var(--icon-accent)" />
 			{text}
 		</div>
 	);

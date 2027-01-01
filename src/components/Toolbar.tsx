@@ -1,6 +1,6 @@
 import {
 	CodeIcon,
-	FolderIcon,
+	EditIcon,
 	ImageIcon,
 	InvoiceIcon,
 	RefreshIcon,
@@ -37,23 +37,23 @@ function Toolbar({
 					className="openFile toolbarButton"
 					onClick={onOpen}
 				>
-					<InvoiceIcon accent="#ff4a26" className="toolbarIcon" />
-					<span>Xslt Aç</span>
+					<InvoiceIcon accent="var(--icon-accent)" className="toolbarIcon" />
+					<span>XSLT Aç</span>
 				</button>
 				<button
 					type="button"
 					className="saveFile toolbarButton"
 					onClick={onOpenXml}
 				>
-					<CodeIcon accent="#ff4a26" className="toolbarIcon" />
-					<span>Xml Aç</span>
+					<CodeIcon accent="var(--icon-accent)" className="toolbarIcon" />
+					<span>XML Aç</span>
 				</button>
 				<button
 					type="button"
 					className="saveFile toolbarButton"
 					onClick={onManualSave}
 				>
-					<SaveIcon accent="#ff4a26" className="toolbarIcon" />
+					<SaveIcon accent="var(--icon-accent)" className="toolbarIcon" />
 					<span>Kaydet</span>
 				</button>
 				<button
@@ -61,15 +61,15 @@ function Toolbar({
 					className="saveFile toolbarButton"
 					onClick={onSaveAs}
 				>
-					<FolderIcon accent="#ff4a26" className="toolbarIcon" />
+					<EditIcon accent="var(--icon-accent)" className="toolbarIcon" />
 					<span>Farklı Kaydet</span>
 				</button>
 				<button type="button" className="toolbarButton" onClick={onRefresh}>
-					<RefreshIcon accent="#ff4a26" className="toolbarIcon" />
+					<RefreshIcon accent="var(--icon-accent)" className="toolbarIcon" />
 					<span>Yenile</span>
 				</button>
 				<button type="button" className="toolbarButton" onClick={onDevTools}>
-					<TerminalIcon accent="#ff4a26" className="toolbarIcon" />
+					<TerminalIcon accent="var(--icon-accent)" className="toolbarIcon" />
 					<span>DevTools</span>
 				</button>
 			</div>
@@ -79,14 +79,20 @@ function Toolbar({
 					className="toolbarButton"
 					onClick={toggleConverter}
 				>
-					<ImageIcon accent="#ff4a26" className="converterIcon toolbarIcon" />
+					<ImageIcon
+						accent="var(--icon-accent)"
+						className="converterIcon toolbarIcon"
+					/>
 				</button>
 				<button
 					type="button"
 					className="toolbarButton"
 					onClick={toggleSettings}
 				>
-					<SettingsIcon accent="#ff4a26" className="settingsIcon toolbarIcon" />
+					<SettingsIcon
+						accent="var(--icon-accent)"
+						className="settingsIcon toolbarIcon"
+					/>
 				</button>
 			</div>
 		</div>

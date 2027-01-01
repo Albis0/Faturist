@@ -1,19 +1,19 @@
 :root {
-	/* Yazı tipleri */
+	/* Font families */
 	--font-ui: "Segoe UI", system-ui, sans-serif;
 	--font-code: "Cascadia Code", Consolas, monospace;
 
-	/* Yazı boyutları */
-	--font-size-xs: 11px; /* küçük etiket, ipucu */
-	--font-size-sm: 12px; /* sekme, toolbar yazısı */
-	--font-size: 13px; /* varsayılan */
-	--font-size-lg: 15px; /* başlık */
-	--font-size-xl: 18px; /* büyük başlık */
+	/* Font sizes */
+	--font-size-xs: 11px; /* Small labels and tooltips */
+	--font-size-sm: 12px; /* Tabs and toolbar text */
+	--font-size: 13px; /* Default */
+	--font-size-lg: 15px; /* Headings */
+	--font-size-xl: 18px; /* Large headings */
 
 	--font-weight: 400;
 	--font-weight-strong: 600;
 
-	/* Boşluk ölçeği: 2px ince ayar, gerisi 4'ün katları */
+	/* Spacing */
 	--space-1: 2px;
 	--space-2: 4px;
 	--space-3: 8px;
@@ -23,69 +23,71 @@
 	--space-7: 24px;
 	--space-8: 32px;
 
-	/* Köşe yuvarlaklığı */
+	/* Border radii */
 	--radius-sm: 3px;
 	--radius: 4px;
 	--radius-lg: 8px;
 
-	/* İkon boyutları (Fluent ikonları 16/20/24 gelir) */
+	/* Icon sizes */
 	--icon-sm: 16px;
 	--icon: 20px;
 	--icon-lg: 24px;
 
-	/* Sabit yükseklikler */
+	/* Icon colors */
+	--icon-accent: #ff4a26;
+
+	/* Fixed heights */
 	--toolbar-h: 80px;
 	--tabs-h: 32px;
 	--statusbar-h: 24px;
-	--control-h: 28px; /* buton, input, sekme butonu */
+	--control-h: 28px; /* Buttons, inputs, and tab buttons */
 
-	/* Kenarlık kalınlığı */
+	/* Border width */
 	--border-w: 1px;
 
-	/* Hareket */
+	/* Transitions */
 	--transition: 0.15s ease;
 
-	/* Eski isimler (kullanan yer kalmayınca silinebilir) */
 	--gap: var(--space-3);
 }
 
-/* ────────── Koyu tema (varsayılan) ────────── */
+/* ────────── Dark theme (default) ────────── */
 :root,
 :root[data-theme="dark"] {
-	color-scheme: dark; /* scrollbar vb. yerel parçalar koyu çizilsin */
+	color-scheme: dark; /* Use dark styling for native controls and scrollbars */
 
-	/* Zeminler: 0 en dip, 3 en üst katman */
-	--bg-0: #0f1419; /* uygulama zemini, editör arkası */
-	--bg-1: #161c24; /* paneller, toolbar, status bar */
-	--bg-2: #1f2833; /* hover, seçili sekme */
-	--bg-3: #2a3644; /* aktif / basılı durum */
+	/* Background layers, from 0 (lowest) to 3 (highest) */
+	--bg-0: #0f1419; /* App and editor backgrounds */
+	--bg-1: #161c24; /* Panels, toolbar, and status bar */
+	--bg-2: #1f2833; /* Hover states and selected tabs */
+	--bg-3: #2a3644; /* Active and pressed states */
 
-	/* Yazı */
-	--text: #e6edf3; /* ana yazı */
-	--text-2: #a9b4c0; /* ikincil yazı, ikonlar */
-	--text-muted: #6b7886; /* açıklama, pasif sekme */
-	--text-disabled: #4a5561; /* kullanılamayan */
+	/* Text colors */
+	--text: #e6edf3; /* Primary text */
+	--text-2: #a9b4c0; /* Secondary text and icons */
+	--text-muted: #6b7886; /* Descriptions and inactive tabs */
+	--text-disabled: #4a5561; /* Disabled text */
 
-	/* Çizgiler */
+	/* Borders */
 	--border: #263040;
 	--border-strong: #3a4859;
 
-	/* Vurgu */
+	/* Accent colors */
 	--accent: #4fb3bf;
 	--accent-hover: #6cc6d0;
-	--accent-text: #0d1f23; /* vurgu zemini üstündeki yazı */
+	--accent-text: #0d1f23; /* Text on accent backgrounds */
 
-	/* Durum renkleri */
+	/* Status colors */
 	--error: #e06c75;
 	--warning: #e5c07b;
 	--success: #98c379;
 	--info: #61afef;
 
-	/* Gölge */
+	/* Shadow */
 	--shadow: 0 4px 16px rgb(0 0 0 / 0.4);
 }
 
-/* ────────── Açık tema ────────── */
+/* ────────── Light theme ────────── */
 :root[data-theme="light"] {
 	color-scheme: light;
 
@@ -114,7 +116,7 @@
 	--shadow: 0 4px 16px rgb(31 35 40 / 0.12);
 }
 
-/* ────────── Sıfırlama ────────── */
+/* ────────── Reset ────────── */
 *,
 *::before,
 *::after {

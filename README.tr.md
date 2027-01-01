@@ -45,4 +45,4 @@ bun run tauri build  # kurulum dosyasını oluştur
 
 ## Kullanılan teknolojiler
 
-[Tauri 2](https://tauri.app) · [React](https://react.dev) · [TypeScript](https://www.typescriptlang.org) · [Vite](https://vite.dev) · [Monaco Editor](https://microsoft.github.io/monaco-editor/) · [Fluent UI Icons](https://github.com/microsoft/fluentui-system-icons)
+[Tauri 2](https://tauri.app) · [React](https://react.dev) · [TypeScript](https://www.typescriptlang.org) · [Vite](https://vite.dev) · [Monaco Editor](https://microsoft.github.io/monaco-editor/) · [Mikon Icons](https://mikon.albis.dev)
