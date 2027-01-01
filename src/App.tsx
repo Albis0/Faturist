@@ -118,6 +118,7 @@ function App() {
 						text={toast.text}
 						onClose={() => closeToast(toast.id)}
 						duration={toast.duration}
+						type={toast.type}
 					/>
 				))}
 			</div>
