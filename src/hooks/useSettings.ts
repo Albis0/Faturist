@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+// ? Holds the theme and autosave , remembers after start
 function useSettings() {
 	const [isAutoSaveOn, setIsAutoSaveOn] = useState(
 		localStorage.getItem("isAutoSaveOn") === "true",

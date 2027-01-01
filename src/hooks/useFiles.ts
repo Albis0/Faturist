@@ -3,6 +3,8 @@ import { message, open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { useEffect, useState } from "react";
 
+// ? Opens and Saves files , warn before closing with unsaved changes
+
 function useFiles(
 	showToast: (text: string, duration?: number) => void,
 	isAutoSaveOn: boolean,
@@ -25,9 +27,12 @@ function useFiles(
 	const [savedText, setSavedText] = useState(
 		sessionStorage.getItem("savedText") ?? "",
 	);
+
+	// ? are there unsaved changes?
 	const isDirty = xsltText !== savedText;
 	const isXmlDirty = xmlPath !== "" && xmlText !== savedXml;
 
+	// ? Keeps the text and file paths when the page reloads
 	useEffect(() => {
 		sessionStorage.setItem("xsltText", xsltText);
 		sessionStorage.setItem("xsltPath", xsltPath);
@@ -45,12 +50,14 @@ function useFiles(
 		}
 		fetchTemplate();
 	}, []);
+
 	// biome-ignore lint/correctness/useExhaustiveDependencies: texts restart the debounce timer, onSave is intentionally omitted
 	useEffect(() => {
 		if (!isAutoSaveOn) return;
 		if (!isDirty && !isXmlDirty) return;
 		if (!xsltPath) return;
 
+		// ? Autosaves 1.2 seconds after typing stops
 		const timerID = setTimeout(() => {
 			onSave();
 		}, 1200);
@@ -69,7 +76,7 @@ function useFiles(
 		// biome-ignore lint/correctness/useExhaustiveDependencies: re-subscribing every render is cheap, useCallback later
 	}, [onManualSave]);
 
-	// toolbar left side icons
+	// ? File functions used by the toolbar
 	async function onOpen() {
 		const filePath = await open({
 			multiple: false,
