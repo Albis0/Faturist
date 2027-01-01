@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/BaseSixtyFourConverter.css";
 
 function BaseSixtyFourConverter({
@@ -7,6 +7,7 @@ function BaseSixtyFourConverter({
 	showToast: (text: string) => void;
 }) {
 	const [convertedImage, setConvertedImage] = useState("");
+	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: stabil
 	useEffect(() => {
@@ -39,7 +40,7 @@ function BaseSixtyFourConverter({
 				type="button"
 				className="baseSFImagePreview"
 				onClick={() => {
-					document.getElementById("imageSelectInput")?.click();
+					fileInputRef?.current?.click();
 				}}
 				onDragOver={(event) => event.preventDefault()}
 				onDrop={(event) => {
@@ -73,7 +74,7 @@ function BaseSixtyFourConverter({
 			<input
 				type="file"
 				accept="image/*"
-				id="imageSelectInput"
+				ref={fileInputRef}
 				onChange={(event) => {
 					const file = event.target.files?.[0];
 
