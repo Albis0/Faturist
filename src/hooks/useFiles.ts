@@ -2,11 +2,12 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { message, open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 import { useEffect, useState } from "react";
+import type { ToastOption } from "./useToast";
 
 // ? Opens and Saves files , warn before closing with unsaved changes
 
 function useFiles(
-	showToast: (text: string, duration?: number) => void,
+	showToast: (text: string, option?: ToastOption) => void,
 	isAutoSaveOn: boolean,
 ) {
 	const [xmlText, setXmlText] = useState(
